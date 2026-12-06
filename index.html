@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://fqhank.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -22,7 +22,7 @@
   --bg2: #161b22;
   --bg3: #1c2333;
   --text: #c9d1d9;
-  --text-dim: #6e7681;
+  --text-dim: #8b949e;
   --green: #3fb950;
   --green-dim: #238636;
   --cyan: #58a6ff;
@@ -140,6 +140,13 @@ section { padding: 4rem 0; }
 .sec-header::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
 /* NEWS */
+.scroll-list { overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--green-dim) var(--bg2); scrollbar-width: thin; padding-right: .75rem; }
+.scroll-list:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.scroll-hint { color: var(--text-dim); font-size: .7rem; margin-top: .6rem; }
+.scroll-hint[hidden] { display: none; }
+.news-list { max-height: var(--news-height, none); }
+.papers-list { max-height: var(--papers-height, none); }
+
 .news-section { border-top: 1px solid var(--border); }
 .log-entry {
   padding: 0.6rem 0; border-bottom: 1px solid rgba(48,54,61,0.5);
@@ -179,6 +186,9 @@ section { padding: 4rem 0; }
 .pub-t { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text); line-height: 1.4; }
 .pub-a { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.8rem; line-height: 1.6; }
 .pub-a .me { color: var(--green); font-weight: 600; }
+.pub-summary { color: var(--text); opacity: .82; font-size: .76rem; line-height: 1.65; margin: -.2rem 0 .7rem; }
+.pub-topics { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .85rem; }
+.pub-topic { display: inline-flex; align-items: center; padding: .16rem .52rem; border: 1px solid rgba(88,166,255,.32); border-radius: 999px; background: rgba(88,166,255,.09); color: #9cc8ff; font-size: .65rem; line-height: 1.45; white-space: nowrap; }
 .pub-acts { display: flex; gap: 0.6rem; }
 .pub-act {
   font-size: 0.7rem; padding: 0.25rem 0.6rem; border: 1px solid var(--border);
@@ -196,7 +206,7 @@ section { padding: 4rem 0; }
 .edu-tree .deg { color: var(--green); font-weight: 600; }
 .edu-tree .sch { color: var(--cyan); }
 .edu-tree .yr { color: var(--text-dim); font-size: 0.75rem; }
-.edu-tree .cn { color: var(--text-dim); font-size: 0.78rem; opacity: 0.6; }
+.edu-tree .cn { color: var(--text-dim); font-size: 0.78rem; }
 
 /* AWARDS */
 .awards-section { border-top: 1px solid var(--border); }
@@ -250,10 +260,10 @@ footer {
 }
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav>
-  <a href="#" class="nav-logo"><span class="prompt">fqhank</span>@<span class="path">research</span> ~ $</a>
+  <a href="#top" class="nav-logo"><span class="prompt">fqhank</span>@<span class="path">research</span> ~ $</a>
   <div class="nav-links" id="navLinks">
     <a href="#news">news</a>
     <a href="#publications">papers</a>
@@ -279,7 +289,7 @@ footer {
           &nbsp;&nbsp;<span class="key">"name"</span>: <span class="str">"Qianhan Feng 冯千涵"</span>,<br>
           &nbsp;&nbsp;<span class="key">"role"</span>: <span class="str">"PhD Student"</span>,<br>
           &nbsp;&nbsp;<span class="key">"affiliation"</span>: <span class="str">"The Chinese University of Hong Kong"</span>,<br>
-          &nbsp;&nbsp;<span class="key">"advisor"</span>: <span class="str">"Prof. Qi Dou & Prof. Winnie Chiu Wing CHU"</span>,<br>
+          &nbsp;&nbsp;<span class="key">"advisor"</span>: <span class="str">"Prof. Qi Dou &amp; Prof. Winnie Chiu Wing Chu"</span>,<br>
           &nbsp;&nbsp;<span class="key">"research"</span>: [<br>
           &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Medical AI"</span>,<br>
           &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Agentic AI"</span>,<br>
@@ -310,30 +320,34 @@ footer {
 <section class="news-section" id="news">
   <div class="container">
     <div class="sec-header reveal"><span class="hash">#</span> <span class="title">git log --oneline</span></div>
-    <div class="reveal">
+    <div class="scroll-list news-list reveal" tabindex="0" role="region" aria-label="News, scroll for older entries">
       <div class="log-entry"><div class="log-date">2026.12</div><span class="log-level lvl-pub">PUB</span><div class="log-msg">Our paper <strong>UCAgents</strong> was accepted at <strong>AAAI 2027</strong>!</div></div>
-      <div class="log-entry"><div class="log-date">2026.05</div><span class="log-level lvl-new">NEW</span><div class="log-msg">I am honored with the title of <strong>Gold Reviewer of ICML 2026</strong></div></div>
-      <div class="log-entry"><div class="log-date">2026.05</div><span class="log-level lvl-pub">PUB</span><div class="log-msg">Our paper <strong>MedExpMem</strong> recieves <strong>Early Accept</strong> at <strong>MICCAI 2026</strong></div></div>
-      <div class="log-entry"><div class="log-date">2025.12</div><span class="log-level lvl-new">NEW</span><div class="log-msg">Medical Agent AI research work <strong>CP-Env</strong> &amp; <strong>UCAgents</strong> released on arXiv &amp; GitHub</div></div>
-      <div class="log-entry"><div class="log-date">2025.08</div><span class="log-level lvl-info">INFO</span><div class="log-msg">Start PhD at <strong>CUHK</strong></div></div>
+      <div class="log-entry"><div class="log-date">2026.05</div><span class="log-level lvl-new">NEW</span><div class="log-msg">I was named an <strong>ICML 2026 Gold Reviewer</strong></div></div>
+      <div class="log-entry"><div class="log-date">2026.05</div><span class="log-level lvl-pub">PUB</span><div class="log-msg">Our paper <strong>MedExpMem</strong> received <strong>early acceptance</strong> at <strong>MICCAI 2026</strong></div></div>
+      <div class="log-entry"><div class="log-date">2025.12</div><span class="log-level lvl-new">NEW</span><div class="log-msg">Our medical AI agent projects <strong>CP-Env</strong> and <strong>UCAgents</strong> were released on arXiv and GitHub</div></div>
+      <div class="log-entry"><div class="log-date">2025.08</div><span class="log-level lvl-info">INFO</span><div class="log-msg">Started my PhD at <strong>CUHK</strong></div></div>
       <div class="log-entry"><div class="log-date">2025.06</div><span class="log-level lvl-pub">PUB</span><div class="log-msg"><strong>FuSTAL</strong> accepted at IEEE TCSVT</div></div>
-      <div class="log-entry"><div class="log-date">2025.06</div><span class="log-level lvl-info">INFO</span><div class="log-msg">Outstanding Graduate of Beijing &amp; PKU</div></div>
-      <div class="log-entry"><div class="log-date">2025.06</div><span class="log-level lvl-pub">PUB</span><div class="log-msg"><strong>Align-KD</strong> accepted at CVPR 2025 &middot</div></div>
+      <div class="log-entry"><div class="log-date">2025.06</div><span class="log-level lvl-info">INFO</span><div class="log-msg">Named an Outstanding Graduate of Beijing and Peking University</div></div>
+      <div class="log-entry"><div class="log-date">2025.06</div><span class="log-level lvl-pub">PUB</span><div class="log-msg"><strong>Align-KD</strong> accepted at CVPR 2025</div></div>
       <div class="log-entry"><div class="log-date">2024.02</div><span class="log-level lvl-pub">PUB</span><div class="log-msg"><strong>BaCon</strong> accepted at AAAI 2024 &middot; <strong>VCC-INFUSE</strong> accepted at IJCAI 2024</div></div>
     </div>
+    <div class="scroll-hint">Scroll for older news ↓</div>
   </div>
 </section>
 
 <section class="pub-section" id="publications">
   <div class="container">
     <div class="sec-header reveal"><span class="hash">#</span> <span class="title">ls papers/</span></div>
+    <div class="scroll-list papers-list" tabindex="0" role="region" aria-label="Papers, scroll for more publications">
 
     <div class="pub-entry reveal">
       <div class="pub-head"><span class="pub-tag star">★ AAAI 2027 · CCF-A</span><span class="pub-year">2027</span></div>
       <div class="pub-body">
         <div class="pub-t">UCAgents: Bounded Interaction and Hypothesis-Bound Auditing for Multi-Agent Medical Visual Question Answering</div>
         <div class="pub-a"><span class="me">Qianhan Feng</span>, Zhongzhen Huang, Yakun Zhu, Xiaofan Zhang*, Qi Dou*</div>
-        <div class="pub-acts"><a href="https://github.com/fqhank/UCAgents" class="pub-act" target="_blank" rel="noopener noreferrer">code</a></div>
+        <div class="pub-summary">Structured, bounded interaction keeps multi-agent medical VQA grounded in visual evidence.</div>
+        <div class="pub-topics" aria-label="Research topics"><span class="pub-topic">Medical VQA</span><span class="pub-topic">Multi-Agent</span><span class="pub-topic">Visual Evidence</span><span class="pub-topic">Clinical AI</span></div>
+        <div class="pub-acts"><a href="https://arxiv.org/abs/2512.02485" class="pub-act" target="_blank" rel="noopener noreferrer" title="Earlier preprint with a different title">earlier preprint</a><a href="https://github.com/fqhank/UCAgents" class="pub-act" target="_blank" rel="noopener noreferrer">code</a></div>
       </div>
     </div>
 
@@ -342,16 +356,20 @@ footer {
       <div class="pub-body">
         <div class="pub-t">MedExpMem: Adapting Experience Memory for Differential Diagnosis</div>
         <div class="pub-a"><span class="me">Qianhan Feng†</span>, Zhongzhen Huang†, Yakun Zhu, Yannian Gu, Chu Winnie Chiu Wing, Xiaofan Zhang*, Qi Dou*</div>
-        <div class="pub-acts"><a href="-" class="pub-act" target="_blank">pdf</a><a href="" class="pub-act" target="_blank">code</a></div>
+        <div class="pub-summary">Diagnostic agents reuse lessons from earlier errors to distinguish confusable conditions.</div>
+        <div class="pub-topics" aria-label="Research topics"><span class="pub-topic">Medical VLM</span><span class="pub-topic">Agent Memory</span><span class="pub-topic">Differential Diagnosis</span><span class="pub-topic">Clinical AI</span></div>
+        <div class="pub-acts"><a href="https://papers.miccai.org/miccai-2026/paper/4886_paper.pdf" class="pub-act" target="_blank" rel="noopener noreferrer">pdf</a><a href="https://github.com/fqhank/MedExpMem" class="pub-act" target="_blank" rel="noopener noreferrer">code</a></div>
       </div>
     </div>
     
     <div class="pub-entry reveal">
       <div class="pub-head"><span class="pub-tag star">★ CVPR 2025 · CCF-A </span><span class="pub-year">2025</span></div>
       <div class="pub-body">
-        <div class="pub-t">Align-KD: Distilling Cross-Modal Alignment Knowledge for Mobile Vision-Language Model</div>
+        <div class="pub-t">Align-KD: Distilling Cross-Modal Alignment Knowledge for Mobile Vision-Language Model Enhancement</div>
         <div class="pub-a"><span class="me">Qianhan Feng</span>, Wenshuo Li, Tong Lin, Xinghao Chen*</div>
-        <div class="pub-acts"><a href="files/AlignKD-Feng.pdf" class="pub-act" target="_blank">pdf</a><a href="https://github.com/fqhank/Align-KD" class="pub-act" target="_blank">code</a></div>
+        <div class="pub-summary">Transfers cross-modal alignment knowledge from a larger teacher to a mobile vision-language model.</div>
+        <div class="pub-topics" aria-label="Research topics"><span class="pub-topic">Mobile VLM</span><span class="pub-topic">Knowledge Distillation</span><span class="pub-topic">Cross-Modal Alignment</span></div>
+        <div class="pub-acts"><a href="https://arxiv.org/abs/2412.01282" class="pub-act" target="_blank" rel="noopener noreferrer">paper</a><a href="files/AlignKD-Feng.pdf" class="pub-act" target="_blank">pdf</a><a href="https://github.com/fqhank/Align-KD" class="pub-act" target="_blank">code</a></div>
       </div>
     </div>
 
@@ -360,7 +378,9 @@ footer {
       <div class="pub-body">
         <div class="pub-t">FuSTAL: Full-Stage Pseudo Label Quality Enhancement for Weakly-supervised Temporal Action Localization</div>
         <div class="pub-a"><span class="me">Qianhan Feng</span>, Wenshuo Li, Tong Lin, Xinghao Chen*</div>
-        <div class="pub-acts"><a href="https://ieeexplore.ieee.org/abstract/document/11023636/" class="pub-act" target="_blank">pdf</a><a href="https://github.com/fqhank/FuSTAL" class="pub-act" target="_blank">code</a></div>
+        <div class="pub-summary">Improves pseudo-label quality across generation, selection, and training for temporal action localization.</div>
+        <div class="pub-topics" aria-label="Research topics"><span class="pub-topic">Temporal Action Localization</span><span class="pub-topic">Pseudo-Labels</span><span class="pub-topic">Weak Supervision</span></div>
+        <div class="pub-acts"><a href="https://arxiv.org/abs/2407.08971" class="pub-act" target="_blank" rel="noopener noreferrer">paper</a><a href="https://github.com/fqhank/FuSTAL" class="pub-act" target="_blank">code</a></div>
       </div>
     </div>
 
@@ -369,7 +389,9 @@ footer {
       <div class="pub-body">
         <div class="pub-t">BaCon: Boosting Imbalanced Semi-supervised Learning via Balanced Feature-Level Contrastive Learning</div>
         <div class="pub-a"><span class="me">Qianhan Feng</span>, Lujing Xie, Shijie Fang, Tong Lin*</div>
-        <div class="pub-acts"><a href="files/AAAI24-Feng.pdf" class="pub-act" target="_blank">pdf</a></div>
+        <div class="pub-summary">Balances feature representations to improve semi-supervised learning with imbalanced classes.</div>
+        <div class="pub-topics" aria-label="Research topics"><span class="pub-topic">Semi-Supervised Learning</span><span class="pub-topic">Class Imbalance</span><span class="pub-topic">Contrastive Learning</span></div>
+        <div class="pub-acts"><a href="https://arxiv.org/abs/2403.12986" class="pub-act" target="_blank" rel="noopener noreferrer">paper</a><a href="files/AAAI24-Feng.pdf" class="pub-act" target="_blank">pdf</a></div>
       </div>
     </div>
 
@@ -378,7 +400,9 @@ footer {
       <div class="pub-body">
         <div class="pub-t">VCC-INFUSE: Towards Accurate and Efficient Selection of Unlabeled Examples in Semi-supervised Learning</div>
         <div class="pub-a">Shijie Fang†, <span class="me">Qianhan Feng†</span>, Tong Lin*</div>
-        <div class="pub-acts"><a href="files/IJCAI2024-Fang.pdf" class="pub-act" target="_blank">pdf</a></div>
+        <div class="pub-summary">Calibrates pseudo-label confidence and prunes unlabeled data for more efficient learning.</div>
+        <div class="pub-topics" aria-label="Research topics"><span class="pub-topic">Semi-Supervised Learning</span><span class="pub-topic">Confidence Calibration</span><span class="pub-topic">Data Pruning</span></div>
+        <div class="pub-acts"><a href="https://ijcai.org/proceedings/2024/437" class="pub-act" target="_blank" rel="noopener noreferrer">paper</a><a href="files/IJCAI2024-Fang.pdf" class="pub-act" target="_blank">pdf</a></div>
       </div>
     </div>
 
@@ -387,9 +411,13 @@ footer {
       <div class="pub-body">
         <div class="pub-t">Deep Homography for Efficient Stereo Image Compression</div>
         <div class="pub-a">Xin Deng, Wenzhe Yang, Ren Yang, Mai Xu*, Enpeng Liu, <span class="me">Qianhan Feng</span>, Radu Timofte</div>
-        <div class="pub-acts"><a href="files/Deng_Deep_Homography_for_Efficient_Stereo_Image_Compression_CVPR_2021_paper.pdf" class="pub-act" target="_blank">pdf</a><a href="https://github.com/fqhank/HESIC" class="pub-act" target="_blank">code</a></div>
+        <div class="pub-summary">Uses learned homography to reduce redundancy between stereo images during compression.</div>
+        <div class="pub-topics" aria-label="Research topics"><span class="pub-topic">Stereo Compression</span><span class="pub-topic">Homography</span><span class="pub-topic">Neural Coding</span></div>
+        <div class="pub-acts"><a href="https://openaccess.thecvf.com/content/CVPR2021/html/Deng_Deep_Homography_for_Efficient_Stereo_Image_Compression_CVPR_2021_paper.html" class="pub-act" target="_blank" rel="noopener noreferrer">paper</a><a href="files/Deng_Deep_Homography_for_Efficient_Stereo_Image_Compression_CVPR_2021_paper.pdf" class="pub-act" target="_blank">pdf</a><a href="https://github.com/fqhank/HESIC" class="pub-act" target="_blank">code</a></div>
       </div>
     </div>
+    </div>
+    <div class="scroll-hint" hidden>Scroll for more papers ↓</div>
   </div>
 </section>
 
@@ -435,29 +463,29 @@ footer {
     <div class="sec-header reveal"><span class="hash">#</span> <span class="title">cat work.yml</span></div>
     <div class="exp-blocks reveal">
       <div class="exp-block">
+        <div class="exp-nm">Academic Service</div>
+        <div class="exp-rl">IEEE TPAMI · IEEE TMI · ICML (Gold Reviewer, 2026) · ICLR · AAAI · ACM MM · IJCAI</div>
+        <div class="exp-tx">Peer review for leading journals and conferences.</div>
+      </div>
+      <div class="exp-block">
         <div class="exp-nm">Huawei Noah's Ark Lab</div>
         <div class="exp-rl">Research Intern</div>
         <div class="exp-pd">Jun 2023 – Feb 2025</div>
-        <div class="exp-tx">VLMs &amp; efficient learning research. Published at CVPR, IEEE TCSVT.</div>
+        <div class="exp-tx">Researched vision-language models and efficient learning; work published at CVPR and IEEE TCSVT.</div>
       </div>
       <div class="exp-block">
         <div class="exp-nm">JD Group</div>
-        <div class="exp-rl">Algorithm Intern · Search &amp; Rec</div>
+        <div class="exp-rl">Algorithm Intern · Search &amp; Recommendation</div>
         <div class="exp-pd">Apr 2022 – Jun 2022</div>
-        <div class="exp-tx">Recommendation algorithms for e-commerce at scale.</div>
+        <div class="exp-tx">Developed recommendation algorithms for e-commerce.</div>
       </div>
       <div class="exp-block">
         <div class="exp-nm">Student Counselor</div>
         <div class="exp-rl">SIST, Peking University</div>
         <div class="exp-pd">Sep 2024 – Jul 2025</div>
-        <div class="exp-tx">Mentoring graduate students in academic growth.</div>
+        <div class="exp-tx">Mentored graduate students in academic and personal development.</div>
       </div>
-      <div class="exp-block">
-        <div class="exp-nm">Conference Reviewer</div>
-        <div class="exp-rl">ICML 2026 (Gold Reviewer) · AAAI 2025 · ACM MM 2024</div>
-        <div class="exp-pd">2024 – 2026</div>
-        <div class="exp-tx">Peer review for premier AI venues.</div>
-      </div>
+
     </div>
   </div>
 </section>
@@ -468,7 +496,7 @@ footer {
     <a href="https://github.com/fqhank" target="_blank">github</a> ·
     <a href="https://scholar.google.com/citations?user=HtigWVwAAAAJ" target="_blank">scholar</a>
   </div>
-  <div>&copy; 2025 Qianhan Feng · <span style="color:var(--green)">exit 0</span></div>
+  <div>&copy; 2026 Qianhan Feng · <span style="color:var(--green)">exit 0</span></div>
 </footer>
 
 <script>
@@ -479,6 +507,27 @@ const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+function sizeScrollLists() {
+  const news = document.querySelector('.news-list');
+  const newsRows = [...news.querySelectorAll('.log-entry')];
+  if (newsRows.length > 5) {
+    const top = newsRows[0].offsetTop;
+    const next = newsRows[5].offsetTop;
+    news.style.setProperty('--news-height', `${next - top}px`);
+  }
+  const papers = document.querySelector('.papers-list');
+  const paperRows = [...papers.querySelectorAll('.pub-entry')];
+  if (paperRows.length > 10) {
+    const top = paperRows[0].offsetTop;
+    const next = paperRows[10].offsetTop;
+    papers.style.setProperty('--papers-height', `${next - top}px`);
+  }
+  document.querySelector('.news-section .scroll-hint').hidden = newsRows.length <= 5;
+  document.querySelector('.pub-section .scroll-hint').hidden = paperRows.length <= 10;
+}
+sizeScrollLists();
+window.addEventListener('resize', sizeScrollLists);
+
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', function(e) { e.preventDefault(); document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 });
